@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question ❤️</title>
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff0f3;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #800020;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            position: relative; /* Container for buttons */
+            min-height: 50px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        #yes {
+            background-color: #800020;
+            color: white;
+        }
+
+        #no {
+            background-color: #f44336;
+            color: white;
+            position: relative; /* Start relative so it shows up! */
+            transition: top 0.2s ease, left 0.2s ease;
+        }
+
+        /* The styling for the GIF once it appears */
+        .celebration-img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 20px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Falling Hearts Animation */
+        .heart {
+            position: fixed;
+            top: -10vh;
+            font-size: 2rem;
+            color: #ff4d6d;
+            user-select: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="mainContainer">
+    <div id="content">
+        <h1>Would you be my Valentine?</h1>
+        <div class="btn-group">
+            <button id="yes" onclick="showCelebration()">Yes</button>
+            <button id="no">No</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const noButton = document.getElementById("no");
+    const container = document.getElementById("mainContainer");
+    const content = document.getElementById("content");
+
+    // Make the No button run away
+    noButton.addEventListener("mouseover", () => {
+        // Change to fixed positioning so it can move anywhere on screen
+        noButton.style.position = "fixed";
+        
+        // Randomly place it anywhere on the screen within bounds
+        // Deducting button width/height ensures it doesn't go off-screen
+        const x = Math.random() * (window.innerWidth - noButton.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noButton.offsetHeight);
+        
+        noButton.style.left = x + "px";
+        noButton.style.top = y + "px";
+    });
+
+    function showCelebration() {
+        // 1. Change the content inside the white box
+        // I have used a different, reliable GIF link here.
+        // If it breaks again, download a GIF and use the local filename instead of the https link.
+       container.innerHTML = `
+            <h1 style="color: #800020;">Good Girl SHOSHO😌❤️</h1>
+            <img class="celebration-img" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExeHB0a3BycThxOHc1cm9vN2RiZXFib3R1MW45bHc0c3ozdGFhN2JleSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/W1hd3uXRIbddu/giphy.gif" alt="Cute romantic GIF">
+            <p style="margin-top: 20px; font-size: 20px; color: #d32f2f;">Can't wait to see you!</p>
+        `;
+
+        // 2. Start the heart rain animation
+        setInterval(createHeart, 300);
+    }
+
+    // Function to create a single falling heart
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        // Random horizontal position
+        heart.style.left = Math.random() * 100 + "vw";
+        // Random fall speed between 3 and 5 seconds
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s"; 
+        document.body.appendChild(heart);
+
+        // Remove heart after 5 seconds to keep the page running smoothly
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+</script>
+
+</body>
+</html>
